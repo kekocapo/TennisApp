@@ -1,0 +1,7 @@
+﻿@using TennisApp.UI.ViewModels
+@model TournamentDetailsViewModel
+@{
+    ViewData["Title"] = "Tournament Details";
+}
+<partial name="~/Views/Shared/_TournamentDetails.cshtml" model="Model" />
+<partial name="~/Views/Shared/_RoundsAndMatches.cshtml" model="(IEnumerable<RoundViewModel>)ViewBag.Rounds" />

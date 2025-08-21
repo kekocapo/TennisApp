@@ -1,0 +1,22 @@
+﻿@using TennisApp.UI.ViewModels
+@model IEnumerable<TournamentViewModel>
+
+<h2 class="mb-3">Available Tournaments</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var t in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@t.Name</h5>
+                    <p class="card-text">
+                        Location: @t.Location <br />
+                        Players registered: @t.PlayerCount
+                    </p>
+                    <a asp-controller="Tournament" asp-action="Details" asp-route-id="@t.Id" class="btn btn-outline-success btn-sm">Details</a>
+                    <a asp-controller="Tournament" asp-action="Register" asp-route-id="@t.Id" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

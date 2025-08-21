@@ -1,0 +1,13 @@
+﻿using TennisApp.UI.ViewModels;
+
+namespace TennisApp.UI.Services
+{
+    public interface ITournamentsApiService
+    {
+        Task<IEnumerable<TournamentViewModel>> GetTournamentsAsync();
+        Task<TournamentViewModel> GetTournamentAsync(Guid id);
+        Task<bool> CreateTournamentAsync(TournamentViewModel model);
+        Task<bool> UpdateTournamentAsync(TournamentViewModel model);
+        Task<bool> DeleteTournamentAsync(Guid id);
+    }
+}

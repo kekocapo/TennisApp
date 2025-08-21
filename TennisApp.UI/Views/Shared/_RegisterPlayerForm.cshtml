@@ -1,0 +1,16 @@
+﻿@using TennisApp.UI.ViewModels
+@model RegisterPlayerViewModel
+
+<h2 class="mb-3">Register Player</h2>
+<form asp-controller="Tournament" asp-action="RegisterPlayer" method="post">
+    <input type="hidden" asp-for="TournamentId" />
+
+    <div class="mb-3">
+        <label asp-for="SelectedPlayerId" class="form-label">Select Player</label>
+        <select asp-for="SelectedPlayerId" class="form-select" asp-items="Model.Players">
+            <option value="">-- Choose a Player --</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>

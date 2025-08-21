@@ -1,0 +1,42 @@
+﻿@using TennisApp.UI.ViewModels
+@model IEnumerable<RoundViewModel>
+
+<h2 class="mb-3">Rounds & Matches</h2>
+
+<div class="accordion" id="matchesAccordion">
+    @for (int i = 0; i < Model.Count(); i++)
+    {
+        var round = Model.ElementAt(i);
+        var collapseId = $"collapseRound{i}";
+        var headingId = $"headingRound{i}";
+
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="@headingId">
+                <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                    @round.Name
+                </button>
+            </h2>
+            <div id="@collapseId" class="accordion-collapse collapse @(i == 0 ? "show" : "")" data-bs-parent="#matchesAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        @foreach (var match in round.Matches)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @match.Player1 vs @match.Player2
+                                @if (match.Winner != null)
+                                {
+                                    <span class="badge bg-success">Winner: @match.Winner</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Pending</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+</div>

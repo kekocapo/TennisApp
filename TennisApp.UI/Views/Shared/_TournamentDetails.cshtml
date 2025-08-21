@@ -1,0 +1,13 @@
+﻿@using TennisApp.UI.ViewModels
+@model TournamentDetailsViewModel
+
+<h2 class="mb-3">Tournament Details</h2>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>@Model.Name</h4>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Start Date:</strong> @Model.StartDate.ToShortDateString()</p>
+        <p><strong>Players Registered:</strong> @Model.PlayerCount</p>
+        <a asp-controller="Tournament" asp-action="Register" asp-route-id="@Model.Id" class="btn btn-success">Register Player</a>
+    </div>
+</div>

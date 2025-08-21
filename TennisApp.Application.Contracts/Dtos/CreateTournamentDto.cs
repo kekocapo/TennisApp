@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using TennisApp.Domain;
+
+namespace TennisApp.Application.Contracts.Dtos
+{
+    public class CreateTournamentDto
+    {
+        public string Name { get; set; } = default!;
+        public string Description { get; set; } = default!;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public TournamentType Type { get; set; }
+    }
+}
