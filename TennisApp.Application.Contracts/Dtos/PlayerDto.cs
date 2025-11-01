@@ -39,6 +39,8 @@ namespace TennisApp.Application.Contracts.Dtos
             public Guid UserId { get; set; }
 
             public User User { get; set; }  // Referencia a la entidad User
+
+            public string Name => $"{FirstName} {LastName}";
     }
 
 }

@@ -27,7 +27,23 @@ namespace TennisApp.Application.Handlers.Tournaments
                     Description = tournament.Description,
                     StartDate = tournament.StartDate,
                     EndDate = tournament.EndDate,
-                    Type = tournament.Type
+                    Type = tournament.Type,
+                    RegisteredPlayers = tournament.Registrations
+                        .Where(r => r.Player != null && r.TournamentId == tournament.Id) // only singles
+                        .Select(r => new PlayerDto
+                        {
+                            Id = r.Player!.Id,
+                            FirstName = r.Player.FirstName,
+                            LastName = r.Player.LastName,
+                            Email = r.Player.Email,                          
+                            Gender = r.Player.Gender,                       
+                            PhoneNumber = r.Player.PhoneNumber,
+                            TournamentIds = r.Player.Registrations
+                                .Select(reg => reg.TournamentId)
+                                .ToList(),
+                            User = r.Player.User
+                })
+                .ToList()
                 };
         }
     }

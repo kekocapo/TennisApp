@@ -23,7 +23,7 @@ namespace TennisApp.API.Controllers
         /// Creates a new tournament.
         /// </summary>
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateTournamentDto dto)
+        public async Task<ActionResult<Guid>> Create([FromBody] CreateTournamentDto dto)
         {
             var id = await _mediator.Send(new CreateTournamentCommand(dto));
             return CreatedAtAction(nameof(GetById), new { id }, id);
@@ -33,17 +33,18 @@ namespace TennisApp.API.Controllers
         /// Gets a tournament by its ID.
         /// </summary>
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        public async Task<ActionResult<TournamentDto>> GetById(Guid id)
         {
             var tournament = await _mediator.Send(new GetTournamentByIdQuery(id));
-            return tournament == null ? NotFound() : Ok(tournament);
+            if (tournament == null) return NotFound();
+            return tournament;
         }
 
         /// <summary>
         /// Gets all tournaments.
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<ActionResult<IEnumerable<TournamentDto>>> GetAll()
         {
             var tournaments = await _mediator.Send(new GetAllTournamentsQuery());
             return Ok(tournaments);
@@ -53,7 +54,7 @@ namespace TennisApp.API.Controllers
         /// Updates an existing tournament.
         /// </summary>
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTournamentDto dto)
+        public async Task<ActionResult> Update(Guid id, [FromBody] UpdateTournamentDto dto)
         {
             if (id != dto.Id) return BadRequest("ID mismatch");
             await _mediator.Send(new UpdateTournamentCommand(dto));
@@ -64,7 +65,7 @@ namespace TennisApp.API.Controllers
         /// Deletes a tournament by its ID.
         /// </summary>
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<ActionResult> Delete(Guid id)
         {
             await _mediator.Send(new DeleteTournamentCommand(id));
             return NoContent();
@@ -74,13 +75,31 @@ namespace TennisApp.API.Controllers
         /// Registers a player to a tournament.
         /// </summary>
         [HttpPost("{tournamentId}/register")]
-        public async Task<IActionResult> Register(Guid tournamentId, [FromBody] Guid playerId)
+        public async Task<ActionResult<Guid>> Register(Guid tournamentId, [FromBody] Guid playerId)
         {
-            var command = new RegisterToTournamentCommand(tournamentId, playerId);
-            var registrationId = await _mediator.Send(command);
-            return Ok(new { RegistrationId = registrationId });
+            var registrationId = await _mediator.Send(new RegisterToTournamentCommand(tournamentId, playerId));
+            return Ok(registrationId);
+        }
+
+        /// <summary>
+        /// Gets all registrations for a specific tournament.
+        /// </summary>
+        [HttpGet("{tournamentId}/registrations")]
+        public async Task<ActionResult<IEnumerable<TournamentRegistrationDto>>> GetRegistrations(Guid tournamentId)
+        {
+            var players = await _mediator.Send(new GetTournamentRegistrationsQuery(tournamentId));
+            if (players == null || !players.Any()) return NotFound();
+            return Ok(players);
+        }
+
+        /// <summary>
+        /// Gets all players available to register for a specific tournament.
+        /// </summary>
+        [HttpGet("{tournamentId}/available-players")]
+        public async Task<ActionResult<IEnumerable<PlayerDto>>> GetAvailablePlayers(Guid tournamentId)
+        {
+            var players = await _mediator.Send(new GetAvailablePlayersForTournamentQuery(tournamentId));
+            return Ok(players);
         }
     }
-
-
 }

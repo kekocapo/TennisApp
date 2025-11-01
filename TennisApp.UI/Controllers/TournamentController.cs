@@ -20,18 +20,25 @@ namespace TennisApp.UI.Controllers
             return View(tournaments);
         }
 
+        [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
             var tournament = await _tournamentsApiService.GetTournamentAsync(id);
-            ViewBag.Rounds = new List<RoundViewModel>(); // or call API if available
-            return View(tournament);
+            var availablePlayers = await _tournamentsApiService.GetAvailablePlayersAsync(id);
+
+            var vm = new TournamentDetailsViewModel
+            {
+                Tournament = tournament,
+                AvailablePlayers = availablePlayers
+            };
+
+            return View(vm);
         }
 
         [HttpPost]
         public async Task<IActionResult> RegisterPlayer(Guid tournamentId, Guid playerId)
         {
-            // Call your API via _tournamentsApiService
-            // Example: await _tournamentsApiService.RegisterPlayerAsync(tournamentId, playerId);
+            await _tournamentsApiService.RegisterPlayerAsync(tournamentId, playerId);
             return RedirectToAction("Details", new { id = tournamentId });
         }
     }

@@ -1,4 +1,5 @@
-﻿using TennisApp.Domain;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using TennisApp.Domain;
 namespace TennisApp.Domain
 {
     public class Registration : BaseEntity
@@ -18,6 +19,32 @@ namespace TennisApp.Domain
         public int Seed { get; private set; }
         public int Points { get; private set; }
 
+        [NotMapped]
+        public string Name
+        {
+            get
+            {
+                if (Player != null)
+                {
+                    // Singles
+                    return $"{Player.FirstName} {Player.LastName}";
+                }
+                else if (Team != null && Team.Players != null && Team.Players.Count > 0)
+                {
+                    // Doubles / Teams: concatenate the last names of the first two players
+                    var players = Team.Players
+                        .Take(2)
+                        .Select(tp => tp.Player.LastName)
+                        .ToList();
+
+                    return string.Join(" / ", players);
+                }
+                else
+                {
+                    return string.Empty;
+                }
+            }
+        }
 
         private Registration() { }
 
@@ -48,6 +75,7 @@ namespace TennisApp.Domain
             PlayerId = playerId;
             TournamentId = tournamentId;
             RegisteredAt = DateTime.UtcNow;
+            Id = Guid.NewGuid();
         }
 
         public static Registration Create(Guid playerId, Guid tournamentId)

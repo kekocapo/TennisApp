@@ -2,10 +2,7 @@
 {
     public class TournamentDetailsViewModel
     {
-        public Guid Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public DateTime StartDate { get; set; }
-        public int PlayerCount { get; set; }
+        public TournamentViewModel Tournament { get; set; } = default!;
+        public List<PlayerViewModel> AvailablePlayers { get; set; } = new();
     }
 }

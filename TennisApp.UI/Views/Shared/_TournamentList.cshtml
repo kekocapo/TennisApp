@@ -10,8 +10,7 @@
                 <div class="card-body">
                     <h5 class="card-title">@t.Name</h5>
                     <p class="card-text">
-                        Location: @t.Location <br />
-                        Players registered: @t.PlayerCount
+                        Players registered: @t.RegisteredPlayers.Count
                     </p>
                     <a asp-controller="Tournament" asp-action="Details" asp-route-id="@t.Id" class="btn btn-outline-success btn-sm">Details</a>
                     <a asp-controller="Tournament" asp-action="Register" asp-route-id="@t.Id" class="btn btn-primary btn-sm">Register</a>

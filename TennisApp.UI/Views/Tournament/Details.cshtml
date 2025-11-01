@@ -1,7 +1,25 @@
 ﻿@using TennisApp.UI.ViewModels
 @model TournamentDetailsViewModel
-@{
-    ViewData["Title"] = "Tournament Details";
-}
-<partial name="~/Views/Shared/_TournamentDetails.cshtml" model="Model" />
-<partial name="~/Views/Shared/_RoundsAndMatches.cshtml" model="(IEnumerable<RoundViewModel>)ViewBag.Rounds" />
+
+<h2>@Model.Tournament.Name</h2>
+<p>@Model.Tournament.Description</p>
+
+<h3>Registered Players</h3>
+<ul>
+    @foreach (var player in Model.Tournament.RegisteredPlayers)
+    {
+        <li>@player.Name</li>
+    }
+</ul>
+
+<h3>Register a Player</h3>
+<form asp-action="RegisterPlayer" method="post">
+    <input type="hidden" name="tournamentId" value="@Model.Tournament.Id" />
+    <select name="playerId" class="form-control">
+        @foreach (var player in Model.AvailablePlayers)
+        {
+            <option value="@player.Id">@player.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>

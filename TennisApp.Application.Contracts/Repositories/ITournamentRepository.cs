@@ -9,5 +9,9 @@ namespace TennisApp.Application.Contracts.Repositories
 {
     public interface ITournamentRepository : IBaseRepository<Tournament>
     {
+        IQueryable<Registration> GetRegistrations();
+
+        Task<Tournament?> GetFullByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
     }
 }

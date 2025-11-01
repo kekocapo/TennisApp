@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using TennisApp.Application.Commands.Matches;
+using TennisApp.Application.Contracts.Dtos; // Assuming you have MatchDto here
 
 namespace TennisApp.API.Controllers
 {
@@ -19,19 +20,19 @@ namespace TennisApp.API.Controllers
         /// Creates a new match (singles or doubles) within a specified round.
         /// </summary>
         [HttpPost]
-        public async Task<IActionResult> CreateMatch(CreateMatchCommand command)
+        public async Task<ActionResult<Guid>> CreateMatch(CreateMatchCommand command)
         {
             var matchId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetMatchById), new { id = matchId }, null);
+            return CreatedAtAction(nameof(GetMatchById), new { id = matchId }, matchId);
         }
 
         /// <summary>
         /// Sets the winner of a match by providing the match ID and the winner's player or team ID.
         /// </summary>
         [HttpPut("{matchId}/winner")]
-        public async Task<IActionResult> SetWinner(Guid matchId, [FromBody] Guid winnerId)
+        public async Task<ActionResult> SetWinner(Guid matchId, [FromBody] Guid winnerId)
         {
-            await _mediator.Send(new SetMatchWinnerCommand(matchId, winnerId));
+            await _mediator.Send(new Application.Commands.Matches.SetMatchWinnerCommand(matchId, winnerId));
             return NoContent();
         }
 
@@ -39,21 +40,22 @@ namespace TennisApp.API.Controllers
         /// Updates the planned start date of a match.
         /// </summary>
         [HttpPut("{matchId}/plannedstart")]
-        public async Task<IActionResult> UpdatePlannedStart(Guid matchId, [FromBody] DateTime newStartDate)
+        public async Task<ActionResult> UpdatePlannedStart(Guid matchId, [FromBody] DateTime newStartDate)
         {
             await _mediator.Send(new UpdatePlannedStartDateCommand(matchId, newStartDate));
             return NoContent();
         }
 
         /// <summary>
-        /// Gets match details by ID (placeholder for CreatedAtAction).
+        /// Gets match details by ID.
         /// </summary>
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetMatchById(Guid id)
+        public async Task<ActionResult<MatchDto>> GetMatchById(Guid id)
         {
-            // fetch match via query
-            return Ok();
+            //var match = await _mediator.Send(new GetMatchByIdQuery(id));
+            //if (match == null) return NotFound();
+            //return match;
+            throw new NotImplementedException();
         }
     }
-
 }

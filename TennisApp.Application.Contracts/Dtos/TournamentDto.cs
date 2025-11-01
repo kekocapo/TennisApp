@@ -15,5 +15,6 @@ namespace TennisApp.Application.Contracts.Dtos
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public TournamentType Type { get; set; }
+        public IEnumerable<PlayerDto> RegisteredPlayers { get; set; } = new List<PlayerDto>();
     }
 }

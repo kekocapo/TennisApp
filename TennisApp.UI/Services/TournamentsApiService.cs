@@ -40,5 +40,18 @@ namespace TennisApp.UI.Services
             // For DELETE, we can extend ApiClient later; for now use GET or Post if API supports it
             return await Task.FromResult(true); // Adjust based on API
         }
+
+        public async Task<List<PlayerViewModel>> GetAvailablePlayersAsync(Guid tournamentId)
+        {
+            return await _apiClient.GetAsync<List<PlayerViewModel>>(
+                $"tournaments/{tournamentId}/available-players");
+        }
+
+        public async Task<bool> RegisterPlayerAsync(Guid tournamentId, Guid playerId)
+        {
+            var response = await _apiClient.PostAsync<Guid, object>(
+                $"tournaments/{tournamentId}/register", playerId);
+            return response != null;
+        }
     }
 }
