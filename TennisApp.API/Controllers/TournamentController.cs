@@ -101,5 +101,13 @@ namespace TennisApp.API.Controllers
             var players = await _mediator.Send(new GetAvailablePlayersForTournamentQuery(tournamentId));
             return Ok(players);
         }
+
+        [HttpPost("{tournamentId}/updateSeeds")]
+        public async Task<IActionResult> UpdateSeeds(Guid tournamentId, [FromBody] List<PlayerSeedDto> players)
+        {
+            await _mediator.Send(new UpdateTournamentSeedsCommand(tournamentId, players));
+            return NoContent(); 
+        }
+
     }
 }

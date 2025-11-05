@@ -2,7 +2,9 @@
 @model TournamentDetailsViewModel
 
 <h2>@Model.Tournament.Name</h2>
-<p>@Model.Tournament.Description</p>
+@if (!String.IsNullOrEmpty(Model.Tournament.Description))
+{
+    <p>@Model.Tournament.Description</p>}
 
 <h3>Registered Players</h3>
 <ul>
@@ -21,5 +23,5 @@
             <option value="@player.Id">@player.Name</option>
         }
     </select>
-    <button type="submit" class="btn btn-primary">Register</button>
+    <button type="submit" class="btn btn-primary mt-3">Register</button>
 </form>

@@ -27,7 +27,8 @@ namespace TennisApp.Application.Handlers.Tournaments
                     Description = t.Description,
                     StartDate = t.StartDate,
                     EndDate = t.EndDate,
-                    Type = t.Type
+                    Type = t.Type,
+                    RegisteredPlayers = t.Registrations.Select(x => new PlayerDto { FirstName = x.Name })
                 })
                 .ToListAsync(cancellationToken);
         }

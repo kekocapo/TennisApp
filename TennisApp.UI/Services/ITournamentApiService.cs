@@ -11,5 +11,6 @@ namespace TennisApp.UI.Services
         Task<bool> DeleteTournamentAsync(Guid id);
         Task<List<PlayerViewModel>> GetAvailablePlayersAsync(Guid tournamentId);
         Task<bool> RegisterPlayerAsync(Guid tournamentId, Guid playerId);
+        Task<bool> UpdateSeedPositionsAsync(Guid tournamentId, List<PlayerSeedViewModel> model);
     }
 }

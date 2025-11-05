@@ -24,7 +24,7 @@ namespace TennisApp.Application.Handlers.Tournaments
                 {
                     PlayerId = r.PlayerId.Value,
                     PlayerName = r.Player.FirstName + r.Player.LastName, // assuming nav property
-                    SeedPosition = r.Seed,
+                    Seed = r.Seed,
                     RegisteredAt = r.CreatedAt // assuming column
                 })
                 .ToListAsync(cancellationToken);

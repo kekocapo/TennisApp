@@ -39,7 +39,7 @@ namespace TennisApp.Application.Handlers.Tournaments
                 {
                     PlayerId = r.PlayerId.Value,
                     PlayerName = r.Player.FirstName + " " + r.Player.LastName,
-                    SeedPosition = r.Seed,
+                    Seed = r.Seed,
                     RegisteredAt = r.CreatedAt
                 }).ToList()
             };

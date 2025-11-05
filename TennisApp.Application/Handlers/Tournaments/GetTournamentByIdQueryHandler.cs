@@ -41,7 +41,8 @@ namespace TennisApp.Application.Handlers.Tournaments
                             TournamentIds = r.Player.Registrations
                                 .Select(reg => reg.TournamentId)
                                 .ToList(),
-                            User = r.Player.User
+                            User = r.Player.User,
+                            Seed = r.Seed
                 })
                 .ToList()
                 };

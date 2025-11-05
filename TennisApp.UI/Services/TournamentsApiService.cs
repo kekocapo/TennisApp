@@ -1,4 +1,6 @@
-﻿using TennisApp.UI.Interfaces;
+﻿using TennisApp.Application.Contracts.Dtos;
+using TennisApp.Domain;
+using TennisApp.UI.Interfaces;
 using TennisApp.UI.ViewModels;
 
 namespace TennisApp.UI.Services
@@ -53,5 +55,26 @@ namespace TennisApp.UI.Services
                 $"tournaments/{tournamentId}/register", playerId);
             return response != null;
         }
+
+        public async Task<bool> UpdateSeedPositionsAsync(Guid tournamentId, List<PlayerSeedViewModel> model)
+        {
+            
+            var dtoList = model
+                .Select(vm => new PlayerSeedDto
+                {
+                    PlayerId = vm.PlayerId,
+                    Seed = vm.Seed
+                })
+                .ToList();
+
+            var response = await _apiClient.PostAsync<List<PlayerSeedDto>, bool>(
+                $"tournaments/{tournamentId}/updateSeeds",
+                dtoList
+            );
+
+            return response;
+        }
+
+       
     }
 }

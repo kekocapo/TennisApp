@@ -41,6 +41,8 @@ namespace TennisApp.Application.Contracts.Dtos
             public User User { get; set; }  // Referencia a la entidad User
 
             public string Name => $"{FirstName} {LastName}";
+
+            public int Seed { get; set; }
     }
 
 }
